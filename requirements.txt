@@ -1,0 +1,43 @@
+# --- Core UI ----------------------------------------------------------------
+streamlit>=1.37
+
+# --- LLM: Google Gemini (unified SDK - replaces the deprecated
+#     google-generativeai package) -------------------------------------------
+google-genai>=1.0.0
+
+# --- Structured data validation / Gemini response_schema targets ------------
+pydantic>=2.7
+
+# --- Config / secrets ---------------------------------------------------------
+python-dotenv>=1.0
+
+# --- Market data & scraping (Step 1, Step 3 cross-checks) ---------------------
+yfinance>=0.2.40
+requests>=2.31
+beautifulsoup4>=4.12
+lxml>=5.2
+
+# --- Data wrangling & math (Step 2 Screener ingestion + ratio engine, Step 3
+#     DCF math) - financials/data_engine.py reads the .xlsx export with these
+#     two directly; pdfplumber is gone (V9 pivot, see
+#     docs/PRD_ingestion_and_extraction.md) - PDFs go to Gemini natively now.
+pandas>=2.2
+numpy>=1.26
+openpyxl>=3.1
+
+# --- Local vector store for the Notebook's cross-stock recall (Section 4) -----
+chromadb>=0.5
+
+# --- Free web search for macro/commodity/geopolitics tracking (Section 3) -----
+# NOTE: this package was renamed from `duckduckgo-search` to `ddgs` in 2025.
+# Installing the old name still works but is deprecated - use ddgs.
+ddgs>=9.0
+
+# --- Reliability: exponential backoff/retry on every Gemini call (Section 5) --
+tenacity>=8.3
+
+# --- Dashboard charting --------------------------------------------------------
+plotly>=5.22
+
+# --- Tests -----------------------------------------------------------------------
+pytest>=8.0

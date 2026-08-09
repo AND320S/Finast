@@ -1,0 +1,18 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+.streamlit/secrets.toml
+
+# Runtime state - recreated automatically by config.py on first run
+data/*.db
+data/chroma/*
+!data/chroma/.gitkeep
+
+# Generated Excel models - keep the template, ignore generated output
+/*.xlsx
+!assets/templates/template_dcf.xlsx
+
+.pytest_cache/
+.DS_Store
